@@ -171,12 +171,6 @@ _modular_integer_cache = {}
 
 def ModularIntegerFactory(_mod, _dom, _sym, parent):
     """Create custom class for specific integer modulus."""
-    try:
-        _mod = _dom.convert(_mod)
-    except CoercionFailed:
-        ok = False
-    else:
-        ok = True
 
     if not ok or _mod < 1:
         raise ValueError("modulus must be a positive integer, got %s" % _mod)
